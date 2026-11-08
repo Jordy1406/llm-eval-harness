@@ -18,7 +18,12 @@ pasar modal (Bahasa Indonesia) + agent dengan tools ke MOCK broker (data fiktif)
 Python 3.12, pytest, Pydantic, httpx, promptfoo (Node 26), Ragas atau DeepEval (dipilih di P2-06), Claude sebagai judge.
 
 ## CARA RUN
-(diisi setelah P2-02)
+```bash
+python -m venv .venv && .venv\Scriptsctivate
+pip install -r requirements.txt
+python -m harness.validate data/golden.jsonl   # cek format + progres distribusi
+pytest
+```
 
 ## ATURAN
 - Jelaskan rencana dulu, tunggu persetujuan, baru tulis kode.
