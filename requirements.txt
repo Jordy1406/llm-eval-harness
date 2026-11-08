@@ -1,2 +1,3 @@
 pydantic>=2.7
 pytest>=8.0
+httpx>=0.27    # runner: calls /chat and Ollama embeddings

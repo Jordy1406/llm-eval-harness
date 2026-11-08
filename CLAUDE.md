@@ -22,6 +22,7 @@ Python 3.12, pytest, Pydantic, httpx, promptfoo (Node 26), Ragas atau DeepEval (
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 python -m harness.validate data/golden.jsonl   # cek format + progres distribusi
+python -m harness.run data/golden.jsonl --label baseline   # butuh finassist-app jalan di :8000
 pytest
 ```
 
