@@ -14,7 +14,7 @@ Cases live in `data/golden.jsonl`, one JSON object per line; `data/template.json
 (`T001`-`T003`, ignored by the counts). Fields and rules are in [docs/EVAL_DESIGN.md](docs/EVAL_DESIGN.md) §3.
 
 ```bash
-python -m venv .venv && .venv\Scriptsctivate          # macOS/Linux: source .venv/bin/activate
+python -m venv .venv && .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python -m harness.validate data/golden.jsonl             # errors + progress per category, difficulty, document
 python -m harness.validate data/golden.jsonl --strict    # before a final run: warnings fail too

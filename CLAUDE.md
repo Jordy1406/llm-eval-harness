@@ -19,7 +19,7 @@ Python 3.12, pytest, Pydantic, httpx, promptfoo (Node 26), Ragas atau DeepEval (
 
 ## CARA RUN
 ```bash
-python -m venv .venv && .venv\Scriptsctivate
+python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 python -m harness.validate data/golden.jsonl   # cek format + progres distribusi
 pytest
