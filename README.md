@@ -101,6 +101,32 @@ but the wrong article and states something false, and it still passes. Catching 
 or section-level required context. Five probes and one run are far too few to call TOP_K 8 better; P2-09 compares the
 two on the full golden set with bootstrap confidence intervals. Latency: TOP_K 8 was slower on 4 of 5 probes.
 
+## Significance: bootstrap confidence intervals (P2-09)
+
+```bash
+python -m harness.run data/golden.jsonl --label k4
+python -m harness.run data/golden.jsonl --label k8 --base-url http://localhost:8001 --top-k 8
+python -m harness.compare results/<k4 run> results/<k8 run>     # -> results/compare-<A>-vs-<B>.md / .json
+```
+
+Cases are paired by id (the dataset hash must match). For each metric the report gives A, B, the difference B − A and
+its **95% paired-bootstrap interval** (10,000 resamples, fixed seed), overall and per category. A difference whose
+interval includes 0 is labelled **not significant**; otherwise "B better" or "B worse", taking the metric's direction
+into account (lower is better for false refusals, citation misses, disclaimer false positives and latency).
+
+Demo on the 5 probes (2026-11-08, finassist-app `c7a20e0`, one run per configuration):
+
+| Metric | n | TOP_K 4 | TOP_K 8 | B − A | 95% CI | Verdict |
+|---|---:|---:|---:|---:|---|---|
+| Context recall@k | 4 | 75% | 100% | +25% | [+0%, +75%] | not significant |
+| Citation precision | 4 | 75% | 100% | +25% | [+0%, +75%] | not significant |
+| Citation-miss rate (proxy) | 4 | 25% | 0% | −25% | [−75%, +0%] | not significant |
+| Latency (s) | 5 | 5.37 | 7.98 | +2.61 | [+0.46, +5.04] | **TOP_K 8 worse** |
+
+Reading: TOP_K 8 *looks* more accurate on these probes but four cases cannot show it; the only supported conclusion is
+that it is slower. The golden set (100 cases) is needed to decide. The obligasi false refusal seen in P2-07 did not
+recur in this run (R16).
+
 ## Roadmap
 
 - [x] P2-01 Eval design: users, worst failure, categories, distribution, rubric, metrics
@@ -111,5 +137,5 @@ two on the full golden set with bootstrap confidence intervals. Latency: TOP_K 8
 - [x] P2-06 Runner + deterministic RAG and business metrics (judge-based metrics pending the API key)
 - [x] P2-07 promptfoo: TOP_K 4 vs 8 on the same cases (first probe comparison 2/5 vs 4/5)
 - [ ] P2-08 Judge + calibration (Cohen's kappa)
-- [ ] P2-09 Comparison with bootstrap confidence intervals
+- [x] P2-09 Comparison tool with paired bootstrap 95% CIs (demo on probes; golden-set run pending P2-03)
 - [ ] P2-10 Error analysis + report
