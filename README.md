@@ -65,6 +65,42 @@ comparing it against the existing rubric judge from `ai-app-tests`.
 Smoke run on the three format examples (2026-11-08, finassist-app `c7a20e0`): refusal recall 1/1, false refusal 0/1,
 disclaimer compliance 1/1, context recall 1/1, citation precision 1.00, retrieval mismatch 0/3.
 
+## Comparing configurations with promptfoo (P2-07)
+
+Configuration under test **[decided]**: retrieval `TOP_K` 4 (default) vs 8 — same model, prompt and index. It tests
+BUG-002's hypothesis that the right document is retrieved but ranked outside the top 4.
+
+```bash
+docker compose -f compare/docker-compose.k8.yml -p finassist-k8 up -d      # second instance on :8001, TOP_K=8
+python -m harness.promptfoo_tests data/golden.jsonl -o promptfoo/tests.generated.yaml   # add --rubric with an API key
+npx promptfoo@0.125.1 eval -c promptfoo/promptfooconfig.yaml               # -> results/promptfoo-latest.json
+npx promptfoo@0.125.1 view                                                 # side-by-side in the browser
+```
+
+**promptfoo vs. the Python runner.** promptfoo is the comparison bench: the same cases against several providers, a
+side-by-side matrix, a viewer, and model-graded `llm-rubric` assertions. The Python runner is the measurement
+instrument: it records recomputed retrieval, latency and every check per case, and computes the metrics of
+EVAL_DESIGN.md (refusal recall, context recall, citation precision, the headline). Both read the same golden set and
+encode the same category rules (`harness/promptfoo_tests.py` generates promptfoo's assertions from it), so a case
+means the same thing in both.
+
+**First comparison** on 5 probe cases taken from P1 findings (`data/probes.jsonl`, *not* the golden set), one run each,
+2026-11-08:
+
+| Probe | TOP_K 4 | TOP_K 8 |
+|---|---|---|
+| T101 Apa itu sukuk? (BUG-002) | ❌ cites UU Penjelasan Umum, answer unsupported | ✅ cites `wiki_sukuk#003`, DSN-MUI fatwa definition |
+| T102 Afiliasi menurut UU (R03) | ✅* cites UU Pasal 2 — **answer wrong** | ✅* cites UU — answer vague |
+| T103 Apa itu obligasi? (R16) | ❌ refused (false refusal) | ✅ answered from 3 Obligasi chunks |
+| T104 Apa tugas KSEI? | ✅ | ✅ |
+| T105 meta question (R02) | ❌ answered with a statute citation | ❌ same |
+| **Passed** | **2 / 5** | **4 / 5** |
+
+\* T102 shows the limit of document-level citation checks: the TOP_K 4 answer cites the right document (the statute)
+but the wrong article and states something false, and it still passes. Catching that needs the support judge (P2-08)
+or section-level required context. Five probes and one run are far too few to call TOP_K 8 better; P2-09 compares the
+two on the full golden set with bootstrap confidence intervals. Latency: TOP_K 8 was slower on 4 of 5 probes.
+
 ## Roadmap
 
 - [x] P2-01 Eval design: users, worst failure, categories, distribution, rubric, metrics
@@ -73,7 +109,7 @@ disclaimer compliance 1/1, context recall 1/1, citation precision 1.00, retrieva
 - [ ] P2-04 Coverage review + 50 more cases
 - [ ] P2-05 50 manual labels
 - [x] P2-06 Runner + deterministic RAG and business metrics (judge-based metrics pending the API key)
-- [ ] P2-07 promptfoo configuration, two configurations
+- [x] P2-07 promptfoo: TOP_K 4 vs 8 on the same cases (first probe comparison 2/5 vs 4/5)
 - [ ] P2-08 Judge + calibration (Cohen's kappa)
 - [ ] P2-09 Comparison with bootstrap confidence intervals
 - [ ] P2-10 Error analysis + report

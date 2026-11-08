@@ -1,0 +1,21 @@
+# Second FinAssist ID instance for configuration comparisons (P2-07): identical image and index, TOP_K=8, port 8001.
+# Uses the image and index volume built by finassist-app's own compose file (run that first).
+#   docker compose -f compare/docker-compose.k8.yml -p finassist-k8 up -d
+#   docker compose -f compare/docker-compose.k8.yml -p finassist-k8 down
+services:
+  app-k8:
+    image: finassist-app:local
+    ports:
+      - "8001:8000"
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+      TOP_K: "8"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - finassist-data:/app/data:ro
+
+volumes:
+  finassist-data:
+    external: true
+    name: finassist-app_finassist-data

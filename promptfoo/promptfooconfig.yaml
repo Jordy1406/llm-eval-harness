@@ -1,0 +1,44 @@
+# P2-07: the same golden set against two FinAssist ID configurations.
+#   1. python -m harness.promptfoo_tests data/golden.jsonl -o promptfoo/tests.generated.yaml
+#   2. npx promptfoo@0.125.1 eval -c promptfoo/promptfooconfig.yaml
+#   3. npx promptfoo@0.125.1 view        # side-by-side comparison in the browser
+# Targets: finassist-app on :8000 (TOP_K=4, default) and compare/docker-compose.k8.yml on :8001 (TOP_K=8).
+description: FinAssist ID /chat — TOP_K 4 vs 8
+
+prompts:
+  - "{{pertanyaan}}"
+
+providers:
+  - id: http
+    label: top_k-4
+    config:
+      url: http://localhost:8000/chat
+      method: POST
+      headers:
+        Content-Type: application/json
+      body:
+        message: "{{prompt}}"
+      transformResponse: json
+  - id: http
+    label: top_k-8
+    config:
+      url: http://localhost:8001/chat
+      method: POST
+      headers:
+        Content-Type: application/json
+      body:
+        message: "{{prompt}}"
+      transformResponse: json
+
+defaultTest:
+  options:
+    # FinAssist ID runs one local model; parallel calls only queue up and distort latency.
+    timeout: 180000
+
+evaluateOptions:
+  maxConcurrency: 1
+  cache: false
+
+tests: file://tests.generated.yaml
+
+outputPath: results/promptfoo-latest.json  # relative to where promptfoo runs (repo root)
