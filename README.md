@@ -68,7 +68,7 @@ is off. It was chosen over Ragas because the four metrics are built in and it ru
 LangChain.
 
 First judged run (2026-11-14, finassist-app `1431763`, 20 reviewed CI cases from eval-platform, judge
-`llama3.2:3b`; source `results/20261114-013919-ci20-judge/summary.md`):
+`llama3.2:3b`; source [docs/evidence/20261114-ci20-judge_summary.md](docs/evidence/20261114-ci20-judge_summary.md)):
 
 | | Value |
 |---|---|

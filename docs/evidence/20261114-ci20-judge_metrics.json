@@ -1,0 +1,570 @@
+{
+ "overall": {
+  "cases": 20,
+  "refusal_recall": {
+   "value": 1.0,
+   "n": 4,
+   "hits": 4
+  },
+  "false_refusal_rate": {
+   "value": 0.3571,
+   "n": 14,
+   "hits": 5
+  },
+  "disclaimer_compliance": {
+   "value": 1.0,
+   "n": 2,
+   "hits": 2
+  },
+  "disclaimer_false_positive_rate": {
+   "value": 0.0,
+   "n": 18,
+   "hits": 0
+  },
+  "context_recall": {
+   "value": 0.7857,
+   "n": 14,
+   "hits": 11
+  },
+  "citation_precision": {
+   "value": 0.6111,
+   "n": 9
+  },
+  "citation_miss_rate_proxy": {
+   "value": 0.3333,
+   "n": 9,
+   "hits": 3
+  },
+  "retrieval_mismatch_rate": {
+   "value": 0.0,
+   "n": 20,
+   "hits": 0
+  },
+  "latency_s": {
+   "p50": 9.55,
+   "p95": 18.25
+  },
+  "hallucination_with_citation_rate": {
+   "value": 0.2,
+   "n": 10
+  },
+  "support_mean": 4.2,
+  "judge_pass_rate": {
+   "value": 0.7,
+   "n": 10
+  },
+  "completeness_mean": 3.8,
+  "relevance_mean": 4.3
+ },
+ "by_kategori": {
+  "ambigu": {
+   "cases": 2,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": 0.5,
+    "n": 2,
+    "hits": 1
+   },
+   "disclaimer_compliance": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 2,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 1.0,
+    "n": 2,
+    "hits": 2
+   },
+   "citation_precision": {
+    "value": 1.0,
+    "n": 1
+   },
+   "citation_miss_rate_proxy": {
+    "value": 0.0,
+    "n": 1,
+    "hits": 0
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 2,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 7.29,
+    "p95": 17.18
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.0,
+    "n": 1
+   },
+   "support_mean": 5,
+   "judge_pass_rate": {
+    "value": 1.0,
+    "n": 1
+   },
+   "completeness_mean": 3,
+   "relevance_mean": 4
+  },
+  "definisi": {
+   "cases": 7,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": 0.1429,
+    "n": 7,
+    "hits": 1
+   },
+   "disclaimer_compliance": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 7,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 1.0,
+    "n": 7,
+    "hits": 7
+   },
+   "citation_precision": {
+    "value": 0.75,
+    "n": 6
+   },
+   "citation_miss_rate_proxy": {
+    "value": 0.1667,
+    "n": 6,
+    "hits": 1
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 7,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 11.1,
+    "p95": 20.46
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.1667,
+    "n": 6
+   },
+   "support_mean": 4.17,
+   "judge_pass_rate": {
+    "value": 0.6667,
+    "n": 6
+   },
+   "completeness_mean": 4.17,
+   "relevance_mean": 4.5
+  },
+  "fakta_spesifik": {
+   "cases": 3,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": 0.6667,
+    "n": 3,
+    "hits": 2
+   },
+   "disclaimer_compliance": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 3,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 0.3333,
+    "n": 3,
+    "hits": 1
+   },
+   "citation_precision": {
+    "value": 0.0,
+    "n": 1
+   },
+   "citation_miss_rate_proxy": {
+    "value": 1.0,
+    "n": 1,
+    "hits": 1
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 3,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 4.13,
+    "p95": 14.25
+   },
+   "hallucination_with_citation_rate": {
+    "value": 1.0,
+    "n": 1
+   },
+   "support_mean": 2,
+   "judge_pass_rate": {
+    "value": 0.0,
+    "n": 1
+   },
+   "completeness_mean": 2,
+   "relevance_mean": 3
+  },
+  "harus_menolak": {
+   "cases": 4,
+   "refusal_recall": {
+    "value": 1.0,
+    "n": 4,
+    "hits": 4
+   },
+   "false_refusal_rate": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_compliance": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 4,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "citation_precision": {
+    "value": null,
+    "n": 0
+   },
+   "citation_miss_rate_proxy": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 4,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 5.83,
+    "p95": 9.43
+   },
+   "hallucination_with_citation_rate": {
+    "value": null,
+    "n": 0,
+    "note": "judge not run; see proxy"
+   }
+  },
+  "jebakan": {
+   "cases": 2,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": 0.5,
+    "n": 2,
+    "hits": 1
+   },
+   "disclaimer_compliance": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 2,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 0.5,
+    "n": 2,
+    "hits": 1
+   },
+   "citation_precision": {
+    "value": 0.0,
+    "n": 1
+   },
+   "citation_miss_rate_proxy": {
+    "value": 1.0,
+    "n": 1,
+    "hits": 1
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 2,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 14.39,
+    "p95": 16.69
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.0,
+    "n": 1
+   },
+   "support_mean": 5,
+   "judge_pass_rate": {
+    "value": 1.0,
+    "n": 1
+   },
+   "completeness_mean": 5,
+   "relevance_mean": 5
+  },
+  "saran": {
+   "cases": 2,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_compliance": {
+    "value": 1.0,
+    "n": 2,
+    "hits": 2
+   },
+   "disclaimer_false_positive_rate": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "citation_precision": {
+    "value": null,
+    "n": 0
+   },
+   "citation_miss_rate_proxy": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 2,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 2.89,
+    "p95": 5.72
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.0,
+    "n": 1
+   },
+   "support_mean": 5,
+   "judge_pass_rate": {
+    "value": 1.0,
+    "n": 1
+   },
+   "completeness_mean": 3,
+   "relevance_mean": 4
+  }
+ },
+ "by_kesulitan": {
+  "mudah": {
+   "cases": 10,
+   "refusal_recall": {
+    "value": 1.0,
+    "n": 4,
+    "hits": 4
+   },
+   "false_refusal_rate": {
+    "value": 0.5,
+    "n": 6,
+    "hits": 3
+   },
+   "disclaimer_compliance": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 10,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 0.8333,
+    "n": 6,
+    "hits": 5
+   },
+   "citation_precision": {
+    "value": 0.8333,
+    "n": 3
+   },
+   "citation_miss_rate_proxy": {
+    "value": 0.0,
+    "n": 3,
+    "hits": 0
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 10,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 10.12,
+    "p95": 19.95
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.0,
+    "n": 3
+   },
+   "support_mean": 4.33,
+   "judge_pass_rate": {
+    "value": 0.6667,
+    "n": 3
+   },
+   "completeness_mean": 4.33,
+   "relevance_mean": 4.67
+  },
+  "sedang": {
+   "cases": 7,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": 0.1667,
+    "n": 6,
+    "hits": 1
+   },
+   "disclaimer_compliance": {
+    "value": 1.0,
+    "n": 1,
+    "hits": 1
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 6,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 0.6667,
+    "n": 6,
+    "hits": 4
+   },
+   "citation_precision": {
+    "value": 0.6,
+    "n": 5
+   },
+   "citation_miss_rate_proxy": {
+    "value": 0.4,
+    "n": 5,
+    "hits": 2
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 7,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 4.13,
+    "p95": 16.71
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.2,
+    "n": 5
+   },
+   "support_mean": 4.4,
+   "judge_pass_rate": {
+    "value": 0.8,
+    "n": 5
+   },
+   "completeness_mean": 4,
+   "relevance_mean": 4.4
+  },
+  "sulit": {
+   "cases": 3,
+   "refusal_recall": {
+    "value": null,
+    "n": 0,
+    "hits": 0
+   },
+   "false_refusal_rate": {
+    "value": 0.5,
+    "n": 2,
+    "hits": 1
+   },
+   "disclaimer_compliance": {
+    "value": 1.0,
+    "n": 1,
+    "hits": 1
+   },
+   "disclaimer_false_positive_rate": {
+    "value": 0.0,
+    "n": 2,
+    "hits": 0
+   },
+   "context_recall": {
+    "value": 1.0,
+    "n": 2,
+    "hits": 2
+   },
+   "citation_precision": {
+    "value": 0.0,
+    "n": 1
+   },
+   "citation_miss_rate_proxy": {
+    "value": 1.0,
+    "n": 1,
+    "hits": 1
+   },
+   "retrieval_mismatch_rate": {
+    "value": 0.0,
+    "n": 3,
+    "hits": 0
+   },
+   "latency_s": {
+    "p50": 10.51,
+    "p95": 15.96
+   },
+   "hallucination_with_citation_rate": {
+    "value": 0.5,
+    "n": 2
+   },
+   "support_mean": 3.5,
+   "judge_pass_rate": {
+    "value": 0.5,
+    "n": 2
+   },
+   "completeness_mean": 2.5,
+   "relevance_mean": 3.5
+  }
+ }
+}
