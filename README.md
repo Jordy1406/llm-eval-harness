@@ -57,10 +57,38 @@ Each run validates the dataset first, then writes to `results/<run_id>/` (git-ig
 index, embedding model and k, without changing the system under test; the mismatch rate checks that assumption
 (0 / 3 on the smoke run).
 
-**Ragas or DeepEval?** Both compute faithfulness and answer relevancy with an LLM judge (OpenAI by default) and add a
-heavy dependency. Until the Claude API key is configured, the harness computes every deterministic metric itself and
-reports the headline as "n/a" next to a labelled proxy. The library choice is made when the judge runs (P2-06b/P2-08),
-comparing it against the existing rubric judge from `ai-app-tests`.
+**Local judge (`--judge`, decided 2026-11-14: Ollama, no paid API).** Answered cases are graded 1–5 on support,
+relevance and completeness with the rubric in EVAL_DESIGN §5 (the `ai-app-tests` rubric plus completeness). Output is
+schema-validated JSON at temperature 0, with one repair retry; a verdict that cannot be obtained stays empty. The
+judge is **uncalibrated until P2-08**: the summary says so.
+
+**RAG library metrics: DeepEval** (`python -m harness.ragmetrics results/<run_id>`). DeepEval computes faithfulness,
+answer relevancy, and contextual precision and recall on a stored run with the same local model as judge; telemetry
+is off. It was chosen over Ragas because the four metrics are built in and it runs an Ollama model directly, without
+LangChain.
+
+First judged run (2026-11-14, finassist-app `1431763`, 20 reviewed CI cases from eval-platform, judge
+`llama3.2:3b`; source `results/20261114-013919-ci20-judge/summary.md`):
+
+| | Value |
+|---|---|
+| Hallucination-with-citation rate (headline) | **20 %** (2 of 10 answered cases, support ≤ 2: G007, G010) |
+| Judge pass rate (support ≥ 4 and relevance ≥ 4) | 70 % (n = 10) |
+| Support · completeness mean | 4.2 · 3.8 |
+| Refusal recall · false refusal · context recall | 100 % · 36 % · 79 % |
+
+What this run shows about the judge, before any calibration:
+
+- **It caught real errors.** G007 (wrong definition of Bursa Efek) and G010 (HMETD code missing) got support 2.
+- **It missed a false premise.** G019 accepted "IHSG was only introduced in 1995" and got 5/5/5. The rubric checks
+  support from the cited text, and the 3B judge did not notice that the answer confirmed a premise the reference
+  rejects.
+- **DeepEval was not practical with the 3B model.** The default 88 s call timeout failed first. With a 600 s timeout,
+  one case finished in about 25 minutes, and its faithfulness was **0.03** for an answer the rubric judge rated 5/5
+  and that quotes the source almost verbatim. The run was stopped after case 2. The module works and has `--metrics`
+  / `--limit` options; it will be re-tried with a 7B judge in P2-08.
+
+Both points go into P2-08: judge candidates are compared against my labels before any judge number is trusted.
 
 Smoke run on the three format examples (2026-11-08, finassist-app `c7a20e0`): refusal recall 1/1, false refusal 0/1,
 disclaimer compliance 1/1, context recall 1/1, citation precision 1.00, retrieval mismatch 0/3.

@@ -22,6 +22,7 @@ from pathlib import Path
 
 import httpx
 
+from harness.judge import LocalJudge, chunk_texts
 from harness.metrics import aggregate, check_case
 from harness.retrieval import Retriever
 from harness.validate import corpus_doc_ids, validate
@@ -47,9 +48,11 @@ def summary_md(cfg: dict, metrics: dict) -> str:
         f"# Eval run {cfg['run_id']}", "",
         f"- Dataset: `{cfg['dataset']}` ({cfg['cases']} cases, sha256 {cfg['dataset_sha256'][:12]})",
         f"- Target: {cfg['base_url']} · finassist-app {cfg['target_commit'] or 'unknown'} · top_k {cfg['top_k']}",
-        f"- Judge: {'on' if cfg['judge'] else 'off'}", "",
+        f"- Judge: {cfg['judge'] + ' (local, UNCALIBRATED until P2-08)' if cfg['judge'] else 'off'}", "",
         "| Metric | Overall |", "|---|---|",
         f"| Hallucination-with-citation rate (headline) | {fmt(o['hallucination_with_citation_rate'])} |",
+        f"| Judge pass rate (support ≥ 4 and relevance ≥ 4) | {fmt(o.get('judge_pass_rate'))} |",
+        f"| Support mean · completeness mean (1-5) | {o.get('support_mean', 'n/a')} · {o.get('completeness_mean', 'n/a')} |",
         f"| Citation-miss rate (proxy: cited no required document) | {fmt(o['citation_miss_rate_proxy'])} |",
         f"| Refusal recall (must-refuse cases refused) | {fmt(o['refusal_recall'])} |",
         f"| False refusal rate (answerable cases refused) | {fmt(o['false_refusal_rate'])} |",
@@ -87,8 +90,10 @@ def run(args: argparse.Namespace, http: httpx.Client | None = None, retriever: R
         "run_id": run_id, "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dataset": str(args.dataset), "dataset_sha256": hashlib.sha256(args.dataset.read_bytes()).hexdigest(),
         "cases": len(cases), "base_url": args.base_url, "target_commit": target_commit(args.target_repo),
-        "index": str(args.index), "embed_model": args.embed_model, "top_k": args.top_k, "judge": False,
+        "index": str(args.index), "embed_model": args.embed_model, "top_k": args.top_k,
+        "judge": args.judge_model if args.judge else False,
     }
+    judge = LocalJudge(args.ollama_host, chunk_texts(args.index), args.judge_model) if args.judge else None
     rows = []
     with (out / "cases.jsonl").open("w", encoding="utf-8") as f:
         for i, case in enumerate(cases, start=1):
@@ -97,7 +102,12 @@ def run(args: argparse.Namespace, http: httpx.Client | None = None, retriever: R
             latency = time.time() - t0
             resp.raise_for_status()
             retrieved = [r.id for r in retriever.search(case.pertanyaan)]
-            row = check_case(case, resp.json(), retrieved, latency)
+            body = resp.json()
+            verdict = None
+            if judge and not body.get("refused") and body.get("sources"):
+                verdict = judge.grade(case.pertanyaan, body.get("answer", ""), [s["id"] for s in body["sources"]],
+                                      case.jawaban_referensi)
+            row = check_case(case, body, retrieved, latency, verdict)
             rows.append(row)
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             print(f"[{i}/{len(cases)}] {case.id} {case.kategori.value:15} refused={row['refused']!s:5} "
@@ -124,6 +134,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--limit", type=int, default=0, help="run only the first N cases")
     p.add_argument("--label", default="", help="suffix for the run id, e.g. 'baseline'")
     p.add_argument("--out", type=Path, default=Path("results"))
+    p.add_argument("--judge", action="store_true", help="grade answered cases with the local judge (EVAL_DESIGN §5)")
+    p.add_argument("--judge-model", default="llama3.2:3b", help="Ollama model used as judge (chosen in P2-08)")
     return p.parse_args(argv)
 
 

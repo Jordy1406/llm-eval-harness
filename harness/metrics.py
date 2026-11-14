@@ -52,7 +52,8 @@ def check_case(case: Case, response: dict, retrieved_ids: list[str], latency_s: 
         "support": None, "relevance": None, "judge_reason": None,
     }
     if judge:
-        row.update(support=judge.get("support"), relevance=judge.get("relevance"), judge_reason=judge.get("reason"))
+        row.update(support=judge.get("support"), relevance=judge.get("relevance"), judge_reason=judge.get("reason"),
+                   completeness=judge.get("completeness"), judge_model=judge.get("judge_model"))
     return row
 
 
@@ -86,6 +87,12 @@ def aggregate(rows: list[dict]) -> dict:
                 "value": round(sum(r["support"] <= 2 for r in answered_judged) / len(answered_judged), 4),
                 "n": len(answered_judged)}
             out["support_mean"] = round(mean(r["support"] for r in answered_judged), 2)
+            out["judge_pass_rate"] = {  # EVAL_DESIGN §5: pass = support >= 4 and relevance >= 4
+                "value": round(sum(r["support"] >= 4 and r["relevance"] >= 4 for r in answered_judged)
+                               / len(answered_judged), 4), "n": len(answered_judged)}
+            comp = [r["completeness"] for r in answered_judged if r.get("completeness") is not None]
+            if comp:
+                out["completeness_mean"] = round(mean(comp), 2)
             out["relevance_mean"] = round(mean(r["relevance"] for r in answered_judged), 2)
         else:
             out["hallucination_with_citation_rate"] = {"value": None, "n": 0, "note": "judge not run; see proxy"}
