@@ -15,7 +15,9 @@ pasar modal (Bahasa Indonesia) + agent dengan tools ke MOCK broker (data fiktif)
 - **Input:** `finassist-app/docs/KNOWN_RISKS.md`, `ai-app-tests/docs/bugs/` (BUG-001..003), `ai-app-tests/tests/judge.py`.
 
 ## STACK
-Python 3.12, pytest, Pydantic, httpx, promptfoo (Node 26), Ragas atau DeepEval (dipilih di P2-06), Claude sebagai judge.
+Python 3.12, pytest, Pydantic, httpx, promptfoo (Node 26), Ragas atau DeepEval (dipilih di P2-06). **Judge = model lokal via Ollama**
+(keputusan Jordy 2026-11-14, budget Rp0; Claude API tidak dipakai). Model judge dipilih di P2-08 dari kandidat lokal
+berdasarkan Cohen's kappa vs label manual Jordy.
 
 ## CARA RUN
 ```bash

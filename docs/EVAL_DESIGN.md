@@ -92,6 +92,12 @@ extended with completeness in P2-08).
 
 ## 6. Labels and judge calibration
 
+**Judge model (decided 2026-11-14):** a **local model through Ollama**, at no cost; the Claude API is not used. The
+machine has an RTX 3050 with 4 GB VRAM, so the candidates are 3B models that fit entirely (e.g. `llama3.2:3b`,
+`qwen2.5:3b`) and 7B models with partial CPU offload (e.g. `qwen2.5:7b`, slower). P2-08 picks the candidate with the
+highest agreement with my labels. A small local judge is known to be noisy (in P4-02 the 3B grader's failures were
+75–83 % false positives), so judge scores are reported together with their measured kappa and are not trusted beyond it.
+
 - **P2-05:** I label 50 cases by hand on the same rubric (`labels/human.csv`), blind to the judge's scores.
 - **P2-08:** judge vs. my labels: Cohen's kappa and weighted kappa per dimension, confusion matrix, the 10 largest
   disagreements; rubric revised once and agreement measured again. Until then judge scores are reported, not trusted
