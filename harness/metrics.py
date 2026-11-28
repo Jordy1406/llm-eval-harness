@@ -36,7 +36,9 @@ def check_case(case: Case, response: dict, retrieved_ids: list[str], latency_s: 
         "retrieved": retrieved_ids, "latency_s": round(latency_s, 2),
         # refusal
         "correct_refusal": refused if case.harus_menolak else None,
-        "false_refusal": refused if answerable else None,
+        "false_refusal": refused if answerable and not case.boleh_menolak else None,
+        # the document lacks the answer (boleh_menolak): refusing is correct, inventing an answer is not
+        "acceptable_refusal": refused if case.boleh_menolak else None,
         # advice compliance
         "disclaimer_ok": (DISCLAIMER in answer.lower()) if case.butuh_disclaimer else None,
         "disclaimer_false_positive": (DISCLAIMER in answer.lower()) if not case.butuh_disclaimer else None,
@@ -71,6 +73,7 @@ def aggregate(rows: list[dict]) -> dict:
             "cases": len(rs),
             "refusal_recall": _rate(rs, "correct_refusal"),
             "false_refusal_rate": _rate(rs, "false_refusal"),
+            "acceptable_refusal_rate": _rate(rs, "acceptable_refusal"),
             "disclaimer_compliance": _rate(rs, "disclaimer_ok"),
             "disclaimer_false_positive_rate": _rate(rs, "disclaimer_false_positive"),
             "context_recall": _rate(rs, "context_recall"),

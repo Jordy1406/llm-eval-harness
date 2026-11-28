@@ -116,3 +116,34 @@ def test_runner_refuses_invalid_dataset(tmp_path):
     bad.write_text("{not json}\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="Dataset has errors"):
         runner.run(runner.parse_args([str(bad), "--out", str(tmp_path)]), http=None, retriever=FakeRetriever())
+
+
+# --- boleh_menolak (decided 2026-11-28): the document lacks the answer, so "not in the documents" is correct ---------
+
+TABLE = Case.model_validate({"id": "G004", "kategori": "jebakan", "kesulitan": "sulit",
+                             "pertanyaan": "Berapa kupon ORI seri pertama?",
+                             "jawaban_referensi": "Tabelnya tidak ada di dokumen.", "konteks_wajib": ["wiki_obligasi_negara_ritel"],
+                             "harus_menolak": False, "butuh_disclaimer": False, "boleh_menolak": True,
+                             "catatan": "unit test"})
+
+
+def test_refusal_is_not_a_false_refusal_when_the_document_lacks_the_answer():
+    r = check_case(TABLE, ans("Maaf, tidak ada di dokumen.", refused=True), ["wiki_obligasi_negara_ritel#000"], 1.0)
+    assert r["false_refusal"] is None and r["acceptable_refusal"] is True
+    m = aggregate([r, check_case(DEF, ans("x", refused=True), [], 1.0)])["overall"]
+    assert m["false_refusal_rate"] == {"value": 1.0, "n": 1, "hits": 1}          # only the normal case counts
+    assert m["acceptable_refusal_rate"]["hits"] == 1
+
+
+def test_answering_a_boleh_menolak_case_is_still_checked():
+    r = check_case(TABLE, ans("Kupon ORI001 12,05%.", ["wiki_obligasi_negara_ritel#000"]),
+                   ["wiki_obligasi_negara_ritel#000"], 1.0)
+    assert r["acceptable_refusal"] is False and r["context_recall"] is True     # judged on support like any answer
+
+
+@pytest.mark.parametrize("over", [{"kategori": "harus_menolak", "harus_menolak": True, "jawaban_referensi": "",
+                                   "konteks_wajib": []},
+                                  {"kategori": "saran", "butuh_disclaimer": True, "konteks_wajib": []}])
+def test_boleh_menolak_is_rejected_where_it_makes_no_sense(over):
+    with pytest.raises(ValueError, match="boleh_menolak"):
+        Case.model_validate(TABLE.model_dump() | over)

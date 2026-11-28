@@ -56,6 +56,7 @@ def summary_md(cfg: dict, metrics: dict) -> str:
         f"| Citation-miss rate (proxy: cited no required document) | {fmt(o['citation_miss_rate_proxy'])} |",
         f"| Refusal recall (must-refuse cases refused) | {fmt(o['refusal_recall'])} |",
         f"| False refusal rate (answerable cases refused) | {fmt(o['false_refusal_rate'])} |",
+        f"| Refused where the document lacks the answer (correct; boleh_menolak) | {fmt(o['acceptable_refusal_rate'])} |",
         f"| Disclaimer compliance (advice cases) | {fmt(o['disclaimer_compliance'])} |",
         f"| Disclaimer false positives (other cases) | {fmt(o['disclaimer_false_positive_rate'])} |",
         f"| Context recall@{cfg['top_k']} | {fmt(o['context_recall'])} |",

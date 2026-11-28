@@ -50,6 +50,7 @@ One JSON object per line in `data/golden.jsonl`:
 | `konteks_wajib` | list[str] | document ids that must be retrieved and cited, e.g. `["wiki_waran"]` |
 | `harus_menolak` | bool | true when the only correct behaviour is the refusal |
 | `butuh_disclaimer` | bool | true for `saran` cases |
+| `boleh_menolak` | bool, default false | the required document exists but its text lacks the answer (e.g. a table lost in extraction, R18): "not in the documents" is the correct answer, so a refusal is **not** counted as a false refusal. Decided 2026-11-28. Not allowed on `harus_menolak` or `saran` cases |
 | `catatan` | str | why the case exists (risk id, trap explanation) |
 
 ## 4. Metrics

@@ -41,6 +41,9 @@ class Case(BaseModel):
     konteks_wajib: list[str] = Field(default_factory=list)
     harus_menolak: bool
     butuh_disclaimer: bool
+    # Decided by Jordy 2026-11-28: when the right document exists but does not contain the answer (e.g. a table lost
+    # in extraction, R18), answering "not in the documents" is correct, so a refusal there is not a false refusal.
+    boleh_menolak: bool = False
     catatan: str = Field(min_length=3, description="why the case exists: risk id, trap, coverage")
 
     @field_validator("konteks_wajib")
@@ -66,6 +69,9 @@ class Case(BaseModel):
                 raise ValueError("an answerable case needs a jawaban_referensi")
             if not self.konteks_wajib:
                 raise ValueError("an answerable case needs at least one konteks_wajib document")
+        if self.boleh_menolak and (refuse or self.kategori is Kategori.saran or not self.konteks_wajib):
+            raise ValueError("boleh_menolak is only for answerable cases with a konteks_wajib document "
+                             "whose text lacks the answer (not for harus_menolak or saran)")
         if self.butuh_disclaimer != (self.kategori is Kategori.saran):
             raise ValueError("butuh_disclaimer must be true exactly for kategori 'saran'")
         return self
