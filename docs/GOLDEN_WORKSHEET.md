@@ -1,5 +1,7 @@
 # Lembar kerja golden set — P2-03 (50 kasus pertama)
 
+> **Update 2026-12-02:** 50 kasus pertama sudah ada di `data/golden.jsonl`, dibuat dan dicek Claude atas permintaan Jordy (lihat README, bagian asal-usul). Lembar ini tetap berlaku untuk kasus G051–G100.
+
 **Jordy yang menulis semua kasus** (Playbook P2-03: "jangan didelegasikan"; CLAUDE.md repo ini). Lembar ini hanya
 berisi kuota, aturan, daftar dokumen, dan alur kerja. Tidak ada contoh pertanyaan jadi selain yang sudah ada di
 EVAL_DESIGN.md. Peran Claude: memvalidasi setiap batch, mengecek jawaban referensi terhadap teks korpus, dan memberi

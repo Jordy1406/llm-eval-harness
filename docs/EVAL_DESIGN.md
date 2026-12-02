@@ -117,3 +117,7 @@ crosses zero is reported as not significant.
 - 100 cases give wide intervals per category (8-35 cases each); category results are indicative.
 - One target model (llama3.2:3b); results do not transfer to other models without a rerun.
 - Reference answers and labels come from one person; P2-08 measures judge-vs-me agreement, not agreement between humans.
+- **Provenance of the first 50 cases (decided 2026-12-02):** drafted and checked by Claude at my request, each reference
+  matched against the corpus text, with a 10-case human spot-check (`docs/SPOTCHECK.md`). This trades some independence
+  for speed: an AI-written reference can share blind spots with an AI judge, which is one more reason the judge is
+  calibrated only against my own labels (P2-05), never against AI-written ones.

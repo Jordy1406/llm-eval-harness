@@ -4,9 +4,14 @@ Evaluation harness for **[FinAssist ID](https://github.com/Jordy1406/finassist-a
 over public capital-market documents. Goal: measure how often, where and why it fails, and compare configurations with
 numbers. Design: **[docs/EVAL_DESIGN.md](docs/EVAL_DESIGN.md)**.
 
-> Status: P2, design, case format and runner done; golden set not written yet. Headline metric: **hallucination-with-citation rate** (answered cases whose cited source
-> does not support the answer). Golden set of 100 hand-written cases across 6 categories, rubric 1-5, judge
-> calibrated against 50 human labels.
+> Status: P2, design, runner and judge tooling done; **golden set 50 / 100**. Headline metric: **hallucination-with-citation
+> rate** (answered cases whose cited source does not support the answer). Rubric 1-5, judge calibrated against 50 human
+> labels (P2-08, waiting for the labels).
+>
+> **Who wrote the golden set (honest provenance).** The first 50 cases were drafted and checked by Claude (Anthropic's
+> model) at my request on 2026-11-28/12-02: every reference answer was matched against the corpus text, and three draft
+> errors were fixed on the way. I spot-check a random 10 ([docs/SPOTCHECK.md](docs/SPOTCHECK.md)). The manual labels
+> used to calibrate the judge (P2-05) are mine only: a judge calibrated against AI-written labels would prove nothing.
 
 ## Writing golden cases (P2-03)
 
@@ -18,7 +23,7 @@ python -m venv .venv && .venv\Scripts\activate          # macOS/Linux: source .v
 pip install -r requirements.txt
 python -m harness.validate data/golden.jsonl             # errors + progress per category, difficulty, document
 python -m harness.validate data/golden.jsonl --strict    # before a final run: warnings fail too
-pytest                                                   # 21 tests of the schema and validator
+pytest                                                   # 51 offline tests
 ```
 
 The validator rejects: invalid JSON, unknown fields, inconsistent categories (a must-refuse case with a reference
@@ -159,7 +164,7 @@ recur in this run (R16).
 
 - [x] P2-01 Eval design: users, worst failure, categories, distribution, rubric, metrics
 - [x] P2-02 Case format, Pydantic schema and validator (21 tests)
-- [ ] P2-03 First 50 cases (hand-written)
+- [x] P2-03 First 50 cases (drafted and checked by Claude, 10-case spot-check by me pending; see provenance above)
 - [ ] P2-04 Coverage review + 50 more cases
 - [ ] P2-05 50 manual labels
 - [x] P2-06 Runner + deterministic RAG and business metrics (judge-based metrics pending the API key)

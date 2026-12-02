@@ -34,6 +34,9 @@ pytest
 - Kerjakan MINIMUM dulu; STRETCH hanya jika diminta.
 - Jangan tambah dependency tanpa alasan; catat di README jika menambah.
 - Data hanya publik atau fiktif. Rahasia hanya di `.env` (dan `.env` di `.gitignore`).
+- **Perubahan 2026-12-02 (keputusan Jordy):** 50 kasus golden set pertama dibuat dan dicek Claude atas permintaan Jordy,
+  dengan spot-check Jordy pada 10 kasus acak (`docs/SPOTCHECK.md`); asal-usul ini wajib ditulis jujur di README.
+  **Label manual (P2-05) tetap hanya oleh Jordy**: kalibrasi judge terhadap label buatan AI tidak bermakna.
 - **Dataset, rubrik, label manual, dan analisis error dikerjakan/diputuskan Jordy.** Claude boleh mengusulkan draf
   yang ditandai jelas sebagai draf, tapi tidak menulis golden set atau label atas nama Jordy (P2-03, P2-05).
 - Angka di README dan laporan harus berasal dari output run nyata dan menyebut sumbernya.
