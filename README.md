@@ -4,13 +4,15 @@ Evaluation harness for **[FinAssist ID](https://github.com/Jordy1406/finassist-a
 over public capital-market documents. Goal: measure how often, where and why it fails, and compare configurations with
 numbers. Design: **[docs/EVAL_DESIGN.md](docs/EVAL_DESIGN.md)**.
 
-> Status: P2, design, runner and judge tooling done; **golden set 50 / 100**. Headline metric: **hallucination-with-citation
+> Status: P2, design, runner and judge tooling done; **golden set 47 / 100**. Headline metric: **hallucination-with-citation
 > rate** (answered cases whose cited source does not support the answer). Rubric 1-5, judge calibrated against 50 human
 > labels (P2-08, waiting for the labels).
 >
 > **Who wrote the golden set (honest provenance).** The first 50 cases were drafted and checked by Claude (Anthropic's
 > model) at my request on 2026-11-28/12-02: every reference answer was matched against the corpus text, and three draft
-> errors were fixed on the way. I spot-check a random 10 ([docs/SPOTCHECK.md](docs/SPOTCHECK.md)). The manual labels
+> errors were fixed on the way. I spot-checked a random 10 ([docs/SPOTCHECK.md](docs/SPOTCHECK.md)): **kept 7,
+> removed 3** (G009, G016, G044), so the set now has **47 cases**. The other 40 were not checked by me one by one, and a
+> 3-in-10 rejection rate means some of them may still need work. The manual labels
 > used to calibrate the judge (P2-05) are mine only: a judge calibrated against AI-written labels would prove nothing.
 
 ## Writing golden cases (P2-03)
@@ -164,7 +166,7 @@ recur in this run (R16).
 
 - [x] P2-01 Eval design: users, worst failure, categories, distribution, rubric, metrics
 - [x] P2-02 Case format, Pydantic schema and validator (21 tests)
-- [x] P2-03 First 50 cases (drafted and checked by Claude, 10-case spot-check by me pending; see provenance above)
+- [x] P2-03 First 50 cases (drafted and checked by Claude; my 10-case spot-check kept 7, removed 3 → 47 cases)
 - [ ] P2-04 Coverage review + 50 more cases
 - [ ] P2-05 50 manual labels
 - [x] P2-06 Runner + deterministic RAG and business metrics (judge-based metrics pending the API key)

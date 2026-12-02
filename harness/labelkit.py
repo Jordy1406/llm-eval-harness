@@ -36,6 +36,8 @@ def build(run_dir: Path, cases_file: Path, chunks: dict[str, str], max_chars: in
         if not line.strip():
             continue
         r = json.loads(line)
+        if r["id"] not in refs:          # case removed from the dataset after the run (e.g. dropped in a spot-check)
+            continue
         cited = r.get("cited") or []
         text = "\n---\n".join(f"[{cid}] {chunks.get(cid, '(chunk not in index)')}" for cid in cited)
         refused = bool(r.get("refused"))
