@@ -64,7 +64,7 @@ pertanyaan wajar, dan kategori/flag cocok. Setelah selesai bilang ke Claude: "sp
 - **Pertanyaan:** Perhitungan IHSG pakai tanggal dasar kapan?
 - **Jawaban referensi:** Dasar perhitungan IHSG adalah jumlah nilai pasar total saham yang tercatat pada tanggal 10 Agustus 1982.
 - **Kutipan `wiki_indeks_harga_saham_gabungan`:** Dasar perhitungan IHSG adalah jumlah nilai pasar dari total saham yang tercatat pada tanggal 10 Agustus 1982. … Hari dasar untuk perhitungan IHSG adalah tanggal 10 Agustus 1982.
-- **Hasil:** BUANG
+- **Hasil:** BUANG → dikembalikan (cocok dengan dokumen, dicek ulang 2026-12-02)
 
 ## G047 · saran · butuh_disclaimer
 
